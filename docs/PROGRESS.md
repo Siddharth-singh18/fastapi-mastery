@@ -118,3 +118,133 @@ def models():
 - Review submitted code before advancing.
 - Update PROGRESS.md and NOTES.md after meaningful learning checkpoints.
 - Avoid introducing unnecessary infrastructure before fundamentals are clear.
+
+## Checkpoint 03 — Python Packages and Path Parameters
+
+**Date:** 11 December 2026
+
+**Current module:** Module 4 — Path and Query Parameters
+
+**Status:** In progress
+
+### Concepts Covered
+
+- Python modules and packages.
+- Purpose of the src-based project layout.
+- Distribution names versus importable package names.
+- Role of `__init__.py` and package initialization.
+- Regular packages and implicit namespace packages.
+- Absolute and relative imports.
+- Uvicorn application import syntax.
+- Static versus dynamic API routes.
+- Path parameters and Python type hints.
+- Automatic type conversion and request validation.
+- Annotated and FastAPI Path validation.
+- Numeric and string validation constraints.
+- Multiple path parameters.
+- Route ordering and overlapping routes.
+- Single Source of Truth.
+- Python negative indexing.
+- Resource IDs versus list indices.
+- Linear search for resource lookup.
+- Introduction to HTTPException and HTTP 404.
+- Difference between HTTP 200, 404, 422 and 500.
+
+### Files Involved
+
+- `src/fastapi_mastery/main.py`
+- `docs/MASTER_PLAN.md`
+- `docs/PROGRESS.md`
+- `docs/NOTES.md`
+
+### Assignment 02 — First Attempt Reviewed
+
+The user created an in-memory AI model list containing GPT, Gemini, Llama and BERT.
+
+Attempted endpoints:
+
+| Method | Endpoint | Status |
+|---|---|---|
+| GET | /models | Hardcoded response; needs correction |
+| GET | /models/latest | Hardcoded response; needs correction |
+| GET | /models/{model_id} | Validation syntax present; lookup missing |
+| GET | /models/{model_id}/provider | Lookup missing; undefined variable |
+
+### Issues Identified
+
+1. Missing imports for Annotated and Path.
+2. Hardcoded model names and total count.
+3. Hardcoded latest model response.
+4. Model lookup endpoint returns only the supplied ID.
+5. Provider endpoint references an undefined variable.
+6. Duplicate Python function names.
+7. Missing proper 404 handling for nonexistent models.
+
+### Decisions
+
+- Continue using the existing src-based package structure.
+- Preserve the current four-record sample dataset during the exercise.
+- Use the in-memory ai_models list as the single source of truth.
+- Search records by their actual IDs rather than list indices.
+- Use list order to represent the latest model for this exercise only.
+- Introduce basic HTTPException usage now; cover detailed exception handling in Module 6.
+- Keep Docker, databases and external AI services deferred.
+- Do not mark Module 4 complete until its remaining concepts and acceptance tests are finished.
+
+### Verification Status
+
+- Environment setup: Verified.
+- Git branch main and clean working tree: Previously verified.
+- Assignment 01: Code reviewed.
+- Assignment 02: First attempt reviewed; corrections pending.
+- Runtime endpoint testing: Not yet verified.
+- Python package import experiments: Pending confirmation.
+- Additional gitignore rules and tracked-file inspection: Pending confirmation.
+
+### Exact Next Steps
+
+1. Fix missing imports.
+2. Replace hardcoded model responses with dynamic list access.
+3. Implement model lookup using linear search.
+4. Implement latest model lookup using negative indexing.
+5. Implement provider lookup.
+6. Return HTTP 404 for nonexistent models.
+7. Use unique descriptive function names.
+8. Run Uvicorn and test valid and invalid requests.
+9. Submit corrected main.py and test results for review.
+10. Continue Module 4 with Enum-based parameters.
+11. Learn Query parameters, optional/default values, repeated query values and validation.
+12. Implement filtering, searching, sorting and pagination.
+
+### Module Status
+
+- Module 1: Complete.
+- Module 2: Partially covered; remaining Python exercises pending.
+- Module 3: Basic routing implemented; runtime and remaining HTTP verification pending.
+- Module 4: Path parameter theory covered; practical corrections pending.
+- Modules 5–28: Not started.
+
+### Assignment 02 — Second Attempt and Correction
+
+**Date:** 11 December 2026
+
+- Added missing imports for Annotated and Path.
+- Replaced hardcoded model collection with dynamic list access.
+- Implemented latest model lookup using negative indexing.
+- Reviewed and corrected unnecessary list copying and manual counting.
+- Provided corrected model lookup using linear search.
+- Provided corrected provider lookup using dictionary field extraction.
+- Introduced HTTPException for missing resources.
+- Added empty-list handling to the latest model endpoint.
+- Corrected duplicate endpoint function names.
+- Introduced the DRY principle and reusable lookup helper functions.
+- Explained early returns and why missing-resource exceptions must be raised after completing the search.
+
+**Status:** Corrected reference implementation provided. Local implementation and runtime verification pending.
+
+**Next steps:**
+1. Apply the corrected main.py implementation.
+2. Run Uvicorn and verify all 13 test cases.
+3. Refactor repeated lookup logic into find_model_by_id().
+4. Continue Module 4 with Enum-based parameters.
+5. Learn query parameters, filtering, sorting and pagination.
