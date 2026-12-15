@@ -188,3 +188,40 @@ raise HTTPException(
 - Extract repeated business logic into reusable helper functions.
 - Keep endpoint handlers focused on their specific responsibilities.
 - Reusable logic improves maintainability and testability.
+
+Module 4 — Enum and Query Parameters
+Enum and Literal
+Enum defines reusable named constants; class Provider(str, Enum) defines string-compatible members. .name is the member name and .value is its stored value. FastAPI validates allowed values and exposes them in OpenAPI. Values are case-sensitive. Literal defines a small fixed set without an enum class. StrEnum is another option in Python 3.12.
+from enum import Enum
+class Provider(str, Enum):
+    OPENAI = "OpenAI"
+    GOOGLE = "Google"
+    META = "Meta"
+Query parameters
+Query string follows ?; pairs are separated by &. Path parameters identify resources; query parameters filter or configure requests. FastAPI infers ordinary scalar parameters not in the path as query parameters unless another source is specified.
+from typing import Annotated
+from fastapi import Query
+# Required: q: str
+# Default: limit: int = 10
+# Optional: q: str | None = None
+# Validated: limit: Annotated[int, Query(ge=1, le=100)] = 10
+Nullable and omittable are different: the default determines whether omission is permitted. Missing required values or invalid input normally yield 422. Empty strings are not the same as omitted parameters. Query(min_length=1, max_length=50) rejects empty search strings. Boolean query values such as true/false, 1/0 and yes/no are converted automatically. Path and query parameters can coexist in one handler.
+Filtering and list comprehension
+numbers = [10, 15, 20, 25]
+result = [n for n in numbers if n >= 20]
+# [20, 25]
+List comprehension creates a new list; similar to JavaScript filter when the expression returns the original element. Use local filtered collections rather than modifying global ai_models. Combine filters with AND; case-insensitive substring search uses search.lower() in model["name"].lower(). Count filtered records with len(). Empty collection results return 200 with an empty list; a missing individual resource returns 404.
+Request examples and expected results
+- /models?provider=Google: Gemini and BERT.
+- /models?provider=Google&task=classification: BERT.
+- /models?search=gem: Gemini.
+- /models?search=xyz: 200, empty collection.
+- /models?provider=Amazon: 422 when Provider enum is used.
+Interview revision
+- Why Enum? Restricts values, provides named reusable constants and schema documentation.
+- Path vs query? Resource identity versus collection filtering/configuration.
+- Optional vs nullable? Default permits omission; type permits None.
+- Why 200 for no filter matches? Collection request succeeded, but no records matched.
+- Why avoid mutating global list during filtering? Subsequent requests must see the original dataset.
+Practice status
+Assignment 03 pending implementation and review. Repeated query values, sorting and pagination not yet taught. Examples are expected behavior, not verified local test results.

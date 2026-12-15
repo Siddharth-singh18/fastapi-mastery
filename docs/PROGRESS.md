@@ -248,3 +248,67 @@ Attempted endpoints:
 3. Refactor repeated lookup logic into find_model_by_id().
 4. Continue Module 4 with Enum-based parameters.
 5. Learn query parameters, filtering, sorting and pagination.
+
+
+## Checkpoint 04 — Curriculum Expansion and Module 4 Continuation
+
+**Date:** 15 December 2026
+
+### Curriculum Update
+
+- Expanded the curriculum from 28 to 50 modules.
+- Renamed the curriculum to AI Engineering & Production Backend Mastery.
+- Preserved the existing FastAPI and backend engineering modules.
+- Added dedicated practical modules for LLM engineering, LangChain, advanced RAG, LangGraph, Agentic AI, MCP, AI evaluation and AI security.
+- Expanded the curriculum to eight practical projects.
+- Estimated learning duration: 16–24 weeks, adjustable according to progress.
+
+### Updated Learning Rules
+
+- Follow the revised MASTER_PLAN.md.
+- Learn concepts through practical implementation and independent coding.
+- Understand underlying mechanisms before relying on frameworks.
+- Provide detailed, ready-to-append NOTES.md content after every lesson.
+- Include syntax, examples, internal working, common mistakes, engineering practices and interview questions in notes.
+- Update PROGRESS.md after meaningful checkpoints.
+- Verify version-sensitive framework APIs against official documentation.
+- Do not mark assignments or runtime tests as passed without evidence.
+
+### Concepts Covered Since Previous Checkpoint
+
+- Python Enum, StrEnum and Literal.
+- Enum-based path parameter validation.
+- Query parameters and automatic parameter extraction.
+- Required, optional, nullable and default parameters.
+- Query validation using Annotated and Query.
+- Combining path and query parameters.
+- Boolean query parameter conversion.
+- Python list comprehension.
+- Multiple filters and case-insensitive search.
+- Empty collection responses versus missing-resource errors.
+
+### Current Learning Status
+
+- Module 1: Complete.
+- Module 2: Partially covered.
+- Module 3: Basic routing reviewed; runtime verification pending.
+- Module 4: In progress.
+- Modules 5–50: Not started.
+
+### Pending Tasks
+
+- Confirm Assignment 02 runtime tests.
+- Complete and review Assignment 03.
+- Implement Provider and ModelTask enums.
+- Implement provider and task filtering.
+- Implement case-insensitive model name search.
+- Validate normal, invalid and empty-result requests.
+- Learn repeated query parameters.
+- Learn sorting and pagination.
+- Complete Module 4 acceptance tests.
+
+### Exact Continuation Point
+
+Continue Module 4 from Assignment 03 — Enum and Query Parameters.
+
+Do not restart the curriculum or introduce new infrastructure at this stage. Continue using the existing src/fastapi_mastery/main.py and four-record AI model dataset.

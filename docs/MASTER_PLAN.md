@@ -1,18 +1,19 @@
-# FastAPI Mastery — AI Backend Engineering
+# AI Engineering & Production Backend Mastery — v2
 
 ## Goal and scope
-Learn independently from zero to production-oriented FastAPI for software and AI engineering. Use Hinglish explanations, English code and technical terms. Prioritize understanding over copy-paste. No Docker, database or external AI services until relevant. Python 3.12, uv, Pydantic v2, existing src package. Estimated 8–12 weeks at 2–3 hours/day, adjustable; mastery depends on practice. No paid API required for core exercises. Optional provider/GPU exercises depend on access.
+Learn independently through practical FastAPI, LLM engineering, LangChain, RAG, LangGraph and production AI systems. Estimated 16–24 weeks at 2–3 hours/day, adjustable; no mastery guarantee. Mock providers and local CPU exercises first; real APIs/GPU optional. No unnecessary infrastructure or paid services without agreement.
 
 ## Teaching contract
 For every lesson: explain what, why, internals and Express comparison where useful; give a small runnable example with file path and commands; explain line by line, request/response and failure cases; assign independent exercises with acceptance criteria; review user's actual code, give hints before full assignment solutions unless requested; test normal and edge cases; ask short interview questions; update progress after meaningful work. Do not mark runtime tests passed without evidence. Do not jump modules or redesign the project silently. Distinguish demo shortcuts from production practices. Keep examples small, then refactor. Use official docs for version-sensitive behavior. User writes code; assistant teaches and reviews.
+
+After EVERY lesson provide ready-to-append NOTES.md content: definitions, why, internals, syntax, runnable examples, request/response, pitfalls, engineering tradeoffs and interview questions with answers. Use Hinglish explanations and English code/technical terms. Update PROGRESS.md after meaningful checkpoints with evidence, exact next action and unresolved issues. Keep MASTER_PLAN.md stable unless scope changes. Never claim local files were edited or tests passed without evidence. Verify version-sensitive framework APIs against official documentation when teaching; pin compatible dependencies and avoid deprecated tutorials.
 
 ## Current environment
 Project: ~/Dev/fastapi-mastery (physical path reported under ~/Development/fastapi-mastery). Ubuntu, zsh. uv 0.12.9; Python 3.12.14; FastAPI 0.166.0; Pydantic 2.14.4; Uvicorn 0.56.0 (versions from user terminal). Existing pyproject.toml, uv.lock, .python-version, .venv, src/fastapi_mastery package. Expected application file src/fastapi_mastery/main.py; confirm if needed. Run `uv run uvicorn fastapi_mastery.main:app --reload`. Keep existing package structure. Do not reinstall dependencies already present. Git initialized. No Docker needed now.
 
 ## Curriculum and acceptance gates
-Each numbered module includes practical output and a gate. Modules are sequential by default; revisit earlier concepts when needed.
 
-### Phase A — Foundations (week 1)
+### Phase A — Foundations 
 1. Environment: uv init/add/remove/sync/tree/run, lockfile, interpreter pinning, venv, package imports, pyproject, src layout. Gate: explain setup and reproduce environment.
 2. Python for FastAPI: functions, dict/list, typing, Optional/union, Annotated, Literal, enums, dataclasses vs Pydantic, decorators, modules, exceptions, context managers, generators, async preview. Gate: typed functions and decorator exercise.
 3. HTTP and first app: HTTP request/response, methods, URL, headers, JSON, status codes, REST semantics, ASGI vs WSGI, Uvicorn, Starlette, routing, OpenAPI, Swagger, curl. Gate: five basic routes and actual HTTP checks.
@@ -21,7 +22,7 @@ Each numbered module includes practical output and a gate. Modules are sequentia
 6. Responses and errors: response_model, output filtering, status codes, JSONResponse, PlainTextResponse, RedirectResponse, FileResponse, headers/cookies, HTTPException, validation errors, custom exception handlers. Gate: correct 201/404/409/422/204 behavior and no secret leakage.
 7. CRUD and API design: GET/POST/PUT/PATCH/DELETE, resource IDs, idempotency, in-memory store, pagination, API versioning, OpenAPI metadata, route conflicts. Gate: Project 1 complete with documented tests.
 
-### Phase B — Backend engineering (weeks 2–3)
+### Phase B — Backend engineering 
 8. Dependency injection: Depends, Annotated aliases, sub-dependencies, caching per request, yield cleanup, overrides, dependency scopes and error handling. Gate: shared service and test override.
 9. Modular architecture: APIRouter, schemas/services/repositories, configuration with pydantic-settings, environment variables, .env.example, import boundaries, app factory where useful. Gate: refactor registry without behavior changes.
 10. Async/concurrency: coroutine, event loop, await, sync vs async endpoints, thread pool, blocking I/O, CPU-bound work, asyncio.gather/TaskGroup, timeouts, cancellation, semaphores, backpressure, HTTPX AsyncClient reuse. Gate: compare sequential/concurrent mock upstream calls; explain why async is not CPU parallelism.
@@ -31,43 +32,83 @@ Each numbered module includes practical output and a gate. Modules are sequentia
 14. Security: password hashing (Argon2), authentication vs authorization, OAuth2 concepts, JWT access/refresh expiry and revocation, RBAC, ownership checks, tenant isolation, CORS vs auth, CSRF for cookie auth, secrets, input limits, HTTPS, SQL injection prevention. Gate: Project 2 with unauthorized/forbidden/cross-user tests. Demo token flow is not a full identity provider.
 15. Redis and reliability: cache-aside, TTL, invalidation, rate limiting, idempotency keys, retries with backoff, circuit breaker concepts, upstream errors, connection pooling. Gate: cache and rate-limit exercise with failure tests. Introduce Docker Compose for infrastructure only when useful.
 
-### Phase C — AI engineering (weeks 4–7)
-16. Model serving: inference vs training, scikit-learn pipeline, safe trusted artifact loading, model lifecycle, preprocessing/postprocessing, model metadata/version, batch prediction, latency, readiness, memory and concurrency. Gate: Project 3 real small CPU model, tests and metrics. Never load untrusted pickle/joblib artifacts.
-17. LLM integration: provider abstraction, mock provider first, async SDK/HTTP client, prompts/messages, model parameters, structured output with Pydantic, token budgets, timeouts/retries, error mapping, API key security, conversation history. Gate: non-streaming chat endpoint with mocked provider tests; optional real provider.
-18. Streaming and realtime: StreamingResponse, SSE framing, POST streaming via fetch, disconnect/cancellation, incremental tokens, error events, WebSockets, backpressure, proxy buffering. Gate: streaming chat and disconnect test; Project 4.
-19. Files and ingestion: UploadFile, multipart, chunked reads, file size/type limits, safe filenames, PDF text extraction, metadata, object storage concepts, cleanup, malicious file handling. Gate: upload and extraction with failure cases.
-20. Embeddings and vector search: chunking, overlap, metadata, cosine similarity, embedding batches, Qdrant or pgvector, filtering, top-k, hybrid search and reranking concepts. Gate: index/search documents with user isolation.
-21. RAG: ingestion/retrieval/generation separation, citations, grounded answers, no-answer behavior, prompt injection defense, retrieval evaluation, document deletion/reindexing. Gate: Project 5 with cited answers and evaluation dataset.
-22. Agents and tools: typed tool schemas, tool execution loop, bounded steps/time/cost, tool validation, permissions, human approval for consequential actions, state/checkpoints, agent vs deterministic workflow, optional framework and MCP concepts. Gate: constrained read-only tool agent with failure and injection tests.
-23. Background processing: BackgroundTasks limitations, durable queues, Celery or equivalent, Redis broker, job IDs/status, retries, idempotent tasks, cancellation, dead-letter concepts, batch ingestion/inference, progress reporting. Gate: restart-resilient ingestion job demo and duplicate-delivery handling.
+### Phase C — LLM engineering
+16. ML serving: inference vs training, scikit-learn pipeline, trusted artifact loading, lifecycle, preprocessing, batching, versioning, readiness and latency. Gate: tested CPU inference API; never load untrusted pickle/joblib.
+17. LLM foundations: transformers, attention intuition, tokenization, context windows, decoding, temperature, top-p, hallucinations, model selection and cost. Lab: compare prompts and token budgets.
+18. Native LLM APIs: messages, async SDK/HTTP, provider abstraction, mock provider first, secrets, timeouts, retries, error mapping. Gate: tested chat API.
+19. Prompt engineering and structured output: instruction hierarchy, few-shot, templates, JSON schemas, Pydantic validation, malformed output recovery. Gate: structured extraction with failure tests.
+20. Streaming and conversation: SSE, StreamingResponse, fetch, WebSockets, cancellation, backpressure, proxy buffering, history and context trimming. Gate: streaming chat with disconnect test.
+21. Native tool calling: typed schemas, tool dispatch, argument validation, bounded loops, permissions and approval. Gate: read-only tool agent without a framework.
 
-### Phase D — Production (weeks 8–10+)
-24. Observability and AI evaluation: structured logs, request IDs, metrics, tracing/OpenTelemetry, latency percentiles, token/cost tracking, redaction, retrieval quality, golden datasets, regression checks. Gate: instrument endpoints and run evaluation.
-25. Docker and deployment: image/container, Dockerfile, uv sync --locked, .dockerignore, non-root, layers, Compose, volumes, networking, secrets, health/readiness, reverse proxy/TLS, worker counts, CI/CD, migrations, rollback. Gate: clean build and deployment smoke test. No cloud spending without user choice.
-26. Scaling and performance: load tests, profiling, concurrency limits, worker memory duplication, queues, CPU/GPU inference, batching, autoscaling, external inference services, database pools, graceful shutdown. Gate: benchmark and explain bottlenecks; GPU optional.
-27. Production security and resilience: threat model, dependency audit, SSRF prevention, prompt injection, tenant isolation, quotas, backup/restore, data retention, incident handling. Gate: security checklist and failure drills.
-28. Capstone and interviews: architecture, ADRs, API docs, tests, CI, deployment, README, demo, tradeoffs, system design and interview practice. Gate: independently explain and extend Project 6.
+### Phase D — LangChain mastery
+22. Setup and architecture: core versus integrations, compatible pinned versions, model adapters, messages and invoke/ainvoke/batch/stream. Gate: same chat through native SDK and LangChain.
+23. Prompts and output: ChatPromptTemplate, placeholders, message history, structured output and parsers. Gate: validated extraction pipeline.
+24. Runnables and LCEL: composition, RunnableLambda, parallel branches, passthrough, config, batching, streaming and failure handling. Gate: tested composed workflow; distinguish LCEL from agent orchestration.
+25. Tools: typed tools, descriptions, binding, tool results, error handling, mock tools and permission boundaries. Gate: safe calculator/document metadata tools.
+26. Agents: current supported agent API, model/tool loop, middleware, structured responses, step/time/cost limits and approval. Gate: bounded research assistant with mocked tests.
+27. Conversation and integration: short-term state, history trimming/summarization, persistence concepts, callbacks/tracing, FastAPI integration, framework tradeoffs. Gate: streaming LangChain assistant with isolated sessions.
 
-## Projects and deliverables
-| Project | Core deliverable | Acceptance criteria |
+### Phase E — RAG engineering
+28. Ingestion: UploadFile, multipart, chunked reads, safe filenames, size/type limits, PDF/text extraction, metadata, object storage, cleanup and malicious files. Gate: safe upload API.
+29. Chunking: fixed, recursive, token-aware, semantic and structure-aware splitting; overlap, parent/child chunks, tables and metadata. Gate: compare chunking on a small corpus.
+30. Embeddings: dense/sparse concepts, cosine/dot/Euclidean similarity, normalization, batching, local embeddings, model/version compatibility. Gate: implement small semantic search without a framework.
+31. Vector databases: Qdrant or pgvector as primary, indexing, approximate nearest neighbors, metadata filters, upserts, deletes and tenant isolation. Gate: persistent filtered search; compare alternatives conceptually.
+32. Baseline RAG: ingestion/retrieval/generation separation, LangChain loaders/splitters/retrievers, context assembly, citations, no-answer behavior. Gate: cited PDF Q&A API.
+33. Advanced retrieval: BM25, hybrid retrieval, rank fusion, reranking, query rewriting, multi-query, contextual compression and parent-document retrieval. Gate: compare baseline versus enhanced retrieval.
+34. Advanced RAG workflows: routing, multi-hop retrieval, corrective/adaptive retrieval, verification, context budgets, reindexing and document deletion. Gate: bounded retrieval workflow with fallback and provenance.
+35. RAG evaluation: labeled queries, recall@k, precision@k, MRR, groundedness, answer correctness, citation accuracy, latency/cost, prompt injection tests. Gate: reproducible evaluation report and regression dataset.
+
+### Phase F — LangGraph and agentic AI
+36. Graph foundations: StateGraph, typed state, nodes, edges, START/END, compile, invoke and graph visualization. Gate: deterministic graph.
+37. Routing and state: conditional edges, reducers, state updates, loops, termination, recursion limits and error paths. Gate: routed assistant with bounded retries.
+38. Tools in graphs: tool nodes, model routing, validation, permissions, structured output and agent versus workflow. Gate: tested tool graph.
+39. Persistence and memory: checkpointers, thread IDs, short/long-term memory, stores, isolation, replay and durable execution constraints. Gate: resume a persisted conversation.
+40. Human-in-the-loop: interrupts, resume, approval/edit/reject, side-effect idempotency and audit trails. Gate: approval-gated tool workflow.
+41. Streaming and concurrency: graph event streaming, parallel branches, reducers, subgraphs, cancellation, retries and observability. Gate: FastAPI streaming graph with failure tests.
+42. Multi-agent and agentic RAG: supervisor/router, specialist handoffs, shared versus isolated state, retrieval grading, bounded correction and comparison with single-agent baseline. Gate: agentic RAG graph with measured benefit.
+43. MCP: client/server concepts, tools/resources/prompts, transport, schema discovery, authentication and trust boundaries. Gate: local read-only MCP tool integration with validation and tests.
+
+### Phase G — Production AI engineering
+44. Background processing: BackgroundTasks limitations, Celery or equivalent, Redis broker, job IDs/status, retries, idempotency, cancellation, dead-letter concepts, batch ingestion/inference. Gate: restart-resilient job demo.
+45. Evals and observability: structured logs, request IDs, metrics, OpenTelemetry, LangSmith or local tracing, golden datasets, tool/trajectory evals, judge calibration, token/cost and latency percentiles. Gate: regression suite and trace report.
+46. AI security: threat model, prompt injection, untrusted retrieval/tool output, SSRF, secrets, dependency audit, tenant isolation, output validation, quotas and audit logs. Gate: adversarial tests and security checklist.
+47. Docker and deployment: Dockerfile, uv sync --locked, non-root, layers, Compose, networking, volumes, TLS, reverse proxy, health/readiness, CI/CD, migrations and rollback. Gate: clean build and deployment smoke test.
+48. Scaling: load testing, profiling, workers, memory duplication, concurrency limits, CPU/GPU batching, external inference, queues, pools, graceful shutdown and autoscaling. Gate: benchmark and bottleneck report.
+49. Reliability and operations: backup/restore, retention, incident handling, provider outages, fallback, circuit breakers, budgets, evaluation gates and recovery drills. Gate: documented failure and recovery tests.
+
+### Phase H — Capstone
+50. Build and explain an AI workspace: Next.js optional UI, FastAPI, PostgreSQL, Redis jobs, LangChain, LangGraph, cited RAG, evaluations, authorization, approval gates, observability, CI/CD and deployment. Gate: independently extend the system, demonstrate tests, architecture/ADRs, README, demo, tradeoffs and interview explanations.
+
+## Practical projects
+| Project | Deliverable | Gate |
 |---|---|---|
-| 1 AI Model Registry | In-memory CRUD API | validated create/update, lookup/filter, errors, Swagger, automated tests when testing module reached |
-| 2 User Management | Persistent authenticated API | migrations, hashed passwords, ownership/RBAC, tests |
-| 3 ML Inference | CPU sentiment/classification API | real trained model, lifespan loading, prediction/batch, readiness, model version, tests |
-| 4 AI Chat | LLM backend | provider adapter, conversation history, structured output, streaming, mock tests |
-| 5 Document RAG | Upload/index/query service | chunking, embeddings, retrieval, citations, tenant isolation, evaluation |
-| 6 AI Workspace | Full-stack AI SaaS capstone | auth, RAG, bounded agent, durable jobs, observability, CI, deployment, optional Next.js UI |
+| 1 | AI Model Registry | Validated CRUD, lookup, filtering, sorting, pagination |
+| 2 | Authenticated backend | PostgreSQL, migrations, auth, RBAC, isolation, tests |
+| 3 | ML inference API | Real CPU model, lifecycle, batch, metrics |
+| 4 | LLM chat backend | Native SDK, streaming, structured output, mocks |
+| 5 | LangChain assistant | LCEL, tools, memory, bounded agents |
+| 6 | Document intelligence RAG | Cited answers, hybrid retrieval, evaluation |
+| 7 | LangGraph agentic workflow | Persistence, approval, tools, agentic RAG, MCP |
+| 8 | AI Workspace capstone | Integrated production AI platform with security, evals, deployment |
 
-## Project 1 immediate specification
-Use existing main.py first, then refactor. Model fields: id (positive integer), name (nonblank), task (classification/generation/embedding), active (bool). Start with three sample records. GET /, /health, /about, /models; GET /models/{model_id}; GET /models?task=classification&active=true&limit=10&offset=0; POST /models; PUT/PATCH /models/{model_id}; DELETE /models/{model_id}. Choose server-generated IDs for create; 201 creation, 404 missing, 422 invalid, 204 delete. Decide duplicate-name policy explicitly before implementation. In-memory data resets on restart and is not safe shared persistence across workers. Do not implement future endpoints before the corresponding lesson unless experimenting. Tests: valid lookup, invalid ID, missing ID, filters, empty results, invalid payload, update/delete, output shape.
+## Current checkpoint and migration
+- Modules 1–15 retain original numbering. Do not restart.
+- Module 1 complete; Module 2 partial; Module 3 code reviewed, HTTP runtime checks pending.
+- Module 4 path parameters covered; corrected Assignment 02 reference provided; local verification pending. Enum, Literal, query parameters, list comprehension and filtering explained. Assignment 03 implementation/review pending; repeated query values, sorting and pagination remain.
+- Continue with Assignment 03 in existing main.py. Preserve four sample records (GPT, Gemini, Llama, BERT), id/name/provider/task. Add active later explicitly; preserve current task values until schema decision. Missing lookup returns 404; empty filtered collection returns 200. Later CRUD uses server-generated IDs, 201/204 and explicit duplicate policy. In-memory state is not durable or shared across workers.
+- No new dependencies or repo restructuring for current assignment. Future project boundaries decided when relevant.
+- Prior progress notes remain historical; append migration checkpoint rather than deleting history.
 
-## Reference resources
+## References
 - https://fastapi.tiangolo.com/
 - https://docs.pydantic.dev/
 - https://docs.astral.sh/uv/
 - https://www.uvicorn.org/
 - https://docs.sqlalchemy.org/
 - https://docs.pytest.org/
+- https://docs.langchain.com/
+- https://qdrant.tech/documentation/
+- https://modelcontextprotocol.io/
 
 ## Completion policy
-Progress is evidence-based, not a promise of expertise or employment. The plan is a comprehensive practical scope, not every obscure framework API. Update it when requirements change, with explicit decisions. Keep progress and notes in separate files; do not overwrite existing source code to install these docs.
+Progress is evidence-based. Each module requires practical output and its acceptance gate. The curriculum covers practical engineering, not every framework API or a guarantee of employment.
